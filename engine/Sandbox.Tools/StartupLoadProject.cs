@@ -152,6 +152,9 @@ static class StartupLoadProject
 		Step( "Scanning libraries" );
 		LibrarySystem.InitializeFromProject( project );
 
+		// Assets from other local projects this user mounts into this one, like an addon tested in its game
+		MountedAddons.InitializeFromProject( project );
+
 		//
 		// We want to load all the built in projects before anything else. This gives us a baseline.
 		// Then if our "parentpackage" has a "base" package, it'll hotload over our baseline.
